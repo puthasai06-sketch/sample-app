@@ -2,15 +2,34 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
+
+        stage('Terraform Init') {
             steps {
-                echo "Build successful"
+                sh 'echo Initializing Terraform'
             }
         }
 
-        stage('Test') {
+        stage('Deploy Blue') {
             steps {
-                echo "Test successful"
+                sh 'echo Deploying Blue Environment'
+            }
+        }
+
+        stage('Deploy Green') {
+            steps {
+                sh 'echo Deploying Green Environment'
+            }
+        }
+
+        stage('Switch Traffic') {
+            steps {
+                sh 'echo Switching traffic to Green'
+            }
+        }
+
+        stage('Rollback') {
+            steps {
+                sh 'echo Rollback if failure'
             }
         }
     }
